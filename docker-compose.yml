@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+
+  postgres_db:
+    image: postgres:16
+    container_name: postgres_db
+    restart: always
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: smile_classifier
+      TZ: Asia/Dhaka
+      PGTZ: Asia/Dhaka
+
+    command: postgres -c timezone=Asia/Dhaka
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    networks:
+      - YSDTP_B5_AI_30232
+
+  smile_classifier:
+    image: smile_classifier-30232:latest
+    container_name: smile_classifier
+
+    restart: always
+
+    depends_on:
+      - postgres_db
+
+    env_file:
+      - .env
+
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres_db:5432/smile_classifier
+      TZ: Asia/Dhaka
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./uploads:/app/uploads
+      - ./trained_model:/app/trained_model
+      - ./dataset:/app/dataset
+
+    networks:
+      - YSDTP_B5_AI_30232
+
+volumes:
+  postgres_data:
+
+networks:
+  YSDTP_B5_AI_30232:
+    external: true

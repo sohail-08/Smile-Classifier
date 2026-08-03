@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class='hero-section text-center text-white mb-5'>
+    <div class='hero-overlay'></div>
+    <div class='hero-content'>
+        <div class='hero-icon'>😊</div>
+        <h1 class='display-4 fw-bold'>Smile Classifier - 30232</h1>
+        <p class='lead'>
+            AI-powered facial expression classification using
+            <strong>HOG + Linear SVM</strong>
+        </p>
+
+        <div class='hero-badges mt-4'>
+            <span class='badge bg-light text-dark px-3 py-2'>FastAPI</span>
+            <span class='badge bg-light text-dark px-3 py-2'>Scikit-learn</span>
+            <span class='badge bg-light text-dark px-3 py-2'>OpenCV</span>
+            <span class='badge bg-light text-dark px-3 py-2'>PostgreSQL</span>
+        </div>
+    </div>
+</div>
+
+<div class='row g-4'>
+
+    <!-- Overview -->
+    <div class='col-lg-6'>
+        <div class='modern-card h-100'>
+            <div class='card-icon bg-primary'>
+                <i class='bi bi-emoji-smile'></i>
+            </div>
+
+            <h3>Classification Overview</h3>
+
+            <p class='text-muted'>
+                Upload a face image and the model predicts whether the person is smiling.
+            </p>
+
+            <div class='prediction-grid'>
+                <div class='prediction-item smile'>
+                    <span class='emoji'>😊</span>
+                    <span>Smile</span>
+                </div>
+
+                <div class='prediction-item non-smile'>
+                    <span class='emoji'>😐</span>
+                    <span>Non Smile</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why SVM -->
+    <div class='col-lg-6'>
+        <div class='modern-card h-100'>
+            <div class='card-icon bg-success'>
+                <i class='bi bi-lightning-charge'></i>
+            </div>
+
+            <h3>Why Linear SVM?</h3>
+
+            <ul class='feature-list'>
+                <li>High accuracy for binary classification</li>
+                <li>Excellent performance with HOG features</li>
+                <li>Fast training and inference</li>
+                <li>Works well with small datasets</li>
+                <li>Easy model serialization with Pickle</li>
+                <li>Suitable for real-time applications</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Training -->
+    <div class='col-12'>
+        <div class='modern-card'>
+            <div class='section-header'>
+                <div class='card-icon bg-primary'>
+                    <i class='bi bi-cpu'></i>
+                </div>
+                <div>
+                    <h3 class='mb-0'>Training Pipeline</h3>
+                    <small class='text-muted'>Model training workflow</small>
+                </div>
+            </div>
+
+            <div class='timeline'>
+
+                <div class='timeline-item'>
+                    <div class='timeline-step'>1</div>
+                    <div>
+                        <h6>Upload Dataset</h6>
+                        <p>Smile and Non Smile images are uploaded by the user.</p>
+                    </div>
+                </div>
+
+                <div class='timeline-item'>
+                    <div class='timeline-step'>2</div>
+                    <div>
+                        <h6>Convert to JPG</h6>
+                        <p>All images are normalized into JPG format automatically.</p>
+                    </div>
+                </div>
+
+                <div class='timeline-item'>
+                    <div class='timeline-step'>3</div>
+                    <div>
+                        <h6>Preprocessing</h6>
+                        <p>Resize to 128×128, convert to grayscale, and normalize.</p>
+                    </div>
+                </div>
+
+                <div class='timeline-item'>
+                    <div class='timeline-step'>4</div>
+                    <div>
+                        <h6>Feature Extraction</h6>
+                        <p>Extract HOG descriptors from each processed image.</p>
+                    </div>
+                </div>
+
+                <div class='timeline-item'>
+                    <div class='timeline-step'>5</div>
+                    <div>
+                        <h6>Train Model</h6>
+                        <p>Train a Linear Support Vector Machine using extracted features.</p>
+                    </div>
+                </div>
+
+                <div class='timeline-item'>
+                    <div class='timeline-step'>6</div>
+                    <div>
+                        <h6>Save Model</h6>
+                        <p>Store the trained model as <code>trained_model/smile_classifier.pkl</code>.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Inference -->
+    <div class='col-12'>
+        <div class='modern-card'>
+            <div class='section-header'>
+                <div class='card-icon bg-success'>
+                    <i class='bi bi-search'></i>
+                </div>
+                <div>
+                    <h3 class='mb-0'>Inference Pipeline</h3>
+                    <small class='text-muted'>Prediction workflow</small>
+                </div>
+            </div>
+
+            <div class='process-grid'>
+
+                <div class='process-item'>
+                    <i class='bi bi-upload'></i>
+                    <h6>Upload Image</h6>
+                    <p>User uploads a single face image.</p>
+                </div>
+
+                <div class='process-item'>
+                    <i class='bi bi-file-earmark-image'></i>
+                    <h6>Convert & Save</h6>
+                    <p>Image is converted to JPG and stored temporarily.</p>
+                </div>
+
+                <div class='process-item'>
+                    <i class='bi bi-box'></i>
+                    <h6>Load Model</h6>
+                    <p>Previously trained model is loaded from disk.</p>
+                </div>
+
+                <div class='process-item'>
+                    <i class='bi bi-graph-up'></i>
+                    <h6>Extract Features</h6>
+                    <p>Apply the same HOG preprocessing pipeline.</p>
+                </div>
+
+                <div class='process-item'>
+                    <i class='bi bi-check-circle'></i>
+                    <h6>Predict</h6>
+                    <p>Classify the image as Smile or Non Smile.</p>
+                </div>
+
+                <div class='process-item'>
+                    <i class='bi bi-database'></i>
+                    <h6>Store Result</h6>
+                    <p>Save prediction, image path, and timestamp in PostgreSQL.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack -->
+    <div class='col-12'>
+        <div class='modern-card'>
+            <div class='section-header'>
+                <div class='card-icon bg-warning'>
+                    <i class='bi bi-layers'></i>
+                </div>
+                <div>
+                    <h3 class='mb-0'>Technology Stack</h3>
+                    <small class='text-muted'>Tools and frameworks used</small>
+                </div>
+            </div>
+
+            <div class='table-responsive'>
+                <table class='table modern-table align-middle mb-0'>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Technology</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Framework</td><td><span class='tech-badge'>FastAPI</span></td></tr>
+                        <tr><td>Machine Learning</td><td><span class='tech-badge'>Scikit-learn</span></td></tr>
+                        <tr><td>Model</td><td><span class='tech-badge'>Linear SVM</span></td></tr>
+                        <tr><td>Feature Extraction</td><td><span class='tech-badge'>HOG</span></td></tr>
+                        <tr><td>Image Processing</td><td><span class='tech-badge'>OpenCV & Pillow</span></td></tr>
+                        <tr><td>Database</td><td><span class='tech-badge'>PostgreSQL</span></td></tr>
+                        <tr><td>ORM</td><td><span class='tech-badge'>SQLAlchemy</span></td></tr>
+                        <tr><td>Containerization</td><td><span class='tech-badge'>Docker</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

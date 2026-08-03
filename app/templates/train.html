@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class='hero-section text-center text-white mb-5'>
+    <div class='hero-overlay'></div>
+
+    <div class='hero-content'>
+        <div class='hero-icon'>🧠</div>
+
+        <h1 class='display-5 fw-bold mb-3'>Train Smile Classifier</h1>
+
+        <p class='lead mb-4'>
+            Build a new <strong>HOG + Linear SVM</strong> model by uploading smiling and non-smiling face images.
+        </p>
+
+        <div class='hero-badges'>
+            <span class='badge bg-light text-dark px-3 py-2'>Automatic JPG conversion</span>
+            <span class='badge bg-light text-dark px-3 py-2'>HOG feature extraction</span>
+            <span class='badge bg-light text-dark px-3 py-2'>Linear SVM training</span>
+        </div>
+    </div>
+</section>
+
+<!-- Info -->
+<div class='modern-card mb-4'>
+    <div class='d-flex align-items-center gap-3 mb-3'>
+        <div class='card-icon bg-primary'>
+            <i class='bi bi-info-circle'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-0'>Dataset Upload Guide</h3>
+            <small class='text-muted'>Prepare a balanced dataset for better accuracy</small>
+        </div>
+    </div>
+
+    <p class='mb-0'>
+        Upload multiple images for both categories. Existing training images are automatically removed before a new training session begins.
+    </p>
+</div>
+
+<!-- Error -->
+{% if error %}
+<div class='alert alert-danger border-0 shadow-sm rounded-4 d-flex align-items-center gap-3 mb-4'>
+    <i class='bi bi-exclamation-triangle-fill fs-3'></i>
+    <div>
+        <h6 class='mb-1'>Training error</h6>
+        <p class='mb-0'>{{ error }}</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Upload Form -->
+<div class='modern-card mb-5'>
+    <div class='section-header'>
+        <div class='card-icon bg-primary'>
+            <i class='bi bi-cloud-upload'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-0'>Upload Training Dataset</h3>
+            <small class='text-muted'>Select images for both classes</small>
+        </div>
+    </div>
+
+    <form action='/train' method='post' enctype='multipart/form-data'>
+
+        <div class='row g-4'>
+
+            <!-- Smile -->
+            <div class='col-lg-6'>
+                <div class='upload-panel upload-smile'>
+                    <div class='upload-header'>
+                        <div class='upload-icon'>😊</div>
+
+                        <div>
+                            <h5 class='mb-1'>Smile Images</h5>
+                            <p class='text-muted mb-0'>Upload multiple smiling face images</p>
+                        </div>
+                    </div>
+
+                    <input
+                        type='file'
+                        name='smile_images'
+                        class='form-control form-control-lg'
+                        accept='image/*'
+                        multiple
+                        required
+                    >
+
+                    <div class='upload-hints mt-3'>
+                        <div class='hint-item'>
+                            <i class='bi bi-check-circle-fill text-success me-2'></i>
+                            Multiple files supported
+                        </div>
+
+                        <div class='hint-item'>
+                            <i class='bi bi-shield-check text-primary me-2'></i>
+                            Max 2 MB per image
+                        </div>
+
+                        <div class='hint-item'>
+                            <i class='bi bi-image text-warning me-2'></i>
+                            JPG/PNG recommended
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Non Smile -->
+            <div class='col-lg-6'>
+                <div class='upload-panel upload-neutral'>
+                    <div class='upload-header'>
+                        <div class='upload-icon'>😐</div>
+
+                        <div>
+                            <h5 class='mb-1'>Non-Smile Images</h5>
+                            <p class='text-muted mb-0'>Upload multiple non-smiling face images</p>
+                        </div>
+                    </div>
+
+                    <input
+                        type='file'
+                        name='non_smile_images'
+                        class='form-control form-control-lg'
+                        accept='image/*'
+                        multiple
+                        required
+                    >
+
+                    <div class='upload-hints mt-3'>
+                        <div class='hint-item'>
+                            <i class='bi bi-check-circle-fill text-success me-2'></i>
+                            Multiple files supported
+                        </div>
+
+                        <div class='hint-item'>
+                            <i class='bi bi-shield-check text-primary me-2'></i>
+                            Max 2 MB per image
+                        </div>
+
+                        <div class='hint-item'>
+                            <i class='bi bi-image text-warning me-2'></i>
+                            JPG/PNG recommended
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Training Features -->
+        <div class='row g-3 mt-4'>
+
+            <div class='col-md-4'>
+                <div class='feature-chip'>
+                    <i class='bi bi-arrow-repeat text-primary'></i>
+                    <span>Auto JPG conversion</span>
+                </div>
+            </div>
+
+            <div class='col-md-4'>
+                <div class='feature-chip'>
+                    <i class='bi bi-cpu text-primary'></i>
+                    <span>HOG feature extraction</span>
+                </div>
+            </div>
+
+            <div class='col-md-4'>
+                <div class='feature-chip'>
+                    <i class='bi bi-lightning-charge text-primary'></i>
+                    <span>Fast Linear SVM training</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Action -->
+        <div class='d-flex flex-wrap align-items-center gap-3 mt-4'>
+            <button type='submit' class='btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm'>
+                <i class='bi bi-play-fill me-2'></i>
+                Start Training
+            </button>
+
+            <span class='text-muted'>
+                Training may take a few seconds depending on the dataset size.
+            </span>
+        </div>
+
+    </form>
+</div>
+
+<!-- Training Info -->
+{% if training_info %}
+
+<div class='modern-card'>
+    <div class='section-header'>
+        <div class='card-icon bg-success'>
+            <i class='bi bi-graph-up-arrow'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-0'>Last Training Information</h3>
+            <small class='text-muted'>Most recent model performance summary</small>
+        </div>
+    </div>
+
+    <!-- Top Stats -->
+    <div class='row g-3 mb-4'>
+
+        <div class='col-md-4'>
+            <div class='stats-card'>
+                <div class='stats-label'>Accuracy</div>
+                <div class='stats-value text-success'>{{ training_info.accuracy }}</div>
+            </div>
+        </div>
+
+        <div class='col-md-4'>
+            <div class='stats-card'>
+                <div class='stats-label'>Total Images</div>
+                <div class='stats-value'>{{ training_info.total_images }}</div>
+            </div>
+        </div>
+
+        <div class='col-md-4'>
+            <div class='stats-card'>
+                <div class='stats-label'>Last Training</div>
+                <div class='stats-value fs-6'>{{ training_info.last_training }}</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Detailed Table -->
+    <div class='table-responsive'>
+        <table class='table modern-table align-middle mb-0'>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><i class='bi bi-emoji-smile me-2 text-success'></i>Smile Images</td>
+                    <td><span class='tech-badge'>{{ training_info.smile_images }}</span></td>
+                </tr>
+
+                <tr>
+                    <td><i class='bi bi-emoji-neutral me-2 text-danger'></i>Non-Smile Images</td>
+                    <td><span class='tech-badge'>{{ training_info.non_smile_images }}</span></td>
+                </tr>
+
+                <tr>
+                    <td><i class='bi bi-collection me-2 text-primary'></i>Training Images</td>
+                    <td><span class='tech-badge'>{{ training_info.train_images }}</span></td>
+                </tr>
+
+                <tr>
+                    <td><i class='bi bi-check2-square me-2 text-primary'></i>Testing Images</td>
+                    <td><span class='tech-badge'>{{ training_info.test_images }}</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% else %}
+
+<div class='modern-card border border-warning-subtle'>
+    <div class='d-flex align-items-start gap-3'>
+        <div class='card-icon bg-warning'>
+            <i class='bi bi-exclamation-circle'></i>
+        </div>
+
+        <div>
+            <h4 class='mb-2'>No Model Available</h4>
+
+            <p class='mb-3'>
+                The model has not been trained yet. Upload smile and non-smile images, then click <strong>Start Training</strong>.
+            </p>
+
+            <div class='d-flex flex-wrap gap-2'>
+                <span class='badge bg-warning text-dark px-3 py-2'>Balanced dataset recommended</span>
+                <span class='badge bg-warning text-dark px-3 py-2'>Good lighting improves accuracy</span>
+                <span class='badge bg-warning text-dark px-3 py-2'>Use clear frontal faces</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

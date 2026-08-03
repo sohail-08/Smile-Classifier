@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class='hero-section text-center text-white mb-5'>
+    <div class='hero-overlay'></div>
+
+    <div class='hero-content'>
+        <div class='hero-icon'>
+            {% if prediction == 'Smile' %}😊{% else %}😐{% endif %}
+        </div>
+
+        <h1 class='display-5 fw-bold mb-3'>Classification Result</h1>
+
+        <p class='lead mb-0'>
+            The uploaded image has been analyzed using
+            <strong>HOG + Linear SVM</strong>.
+        </p>
+    </div>
+</section>
+
+<!-- Result Card -->
+<div class='modern-card result-card mx-auto' style='max-width: 760px;'>
+
+    <!-- Image -->
+    <div class='result-image-wrapper mb-4'>
+        <img
+            src='{{ image_path }}'
+            alt='Uploaded face image'
+            class='result-image'
+        >
+
+        <div class='result-image-glow'></div>
+    </div>
+
+    <!-- Prediction -->
+    <div class='text-center mb-4'>
+
+        {% if prediction == 'Smile' %}
+
+            <div class='result-emoji smile'>😊</div>
+
+            <h2 class='fw-bold text-success mb-2'>Smile Detected</h2>
+
+            <p class='text-muted mb-0'>
+                The model predicts that the person in the image is smiling.
+            </p>
+
+        {% else %}
+
+            <div class='result-emoji neutral'>😐</div>
+
+            <h2 class='fw-bold text-danger mb-2'>Non Smile Detected</h2>
+
+            <p class='text-muted mb-0'>
+                The model predicts that the person in the image is not smiling.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Result Highlight -->
+    <div class='prediction-highlight mb-4'>
+
+        <div class='prediction-label'>Predicted Class</div>
+
+        <div class='prediction-value'>
+
+            {% if prediction == 'Smile' %}
+
+                <span class='result-badge result-smile'>
+                    <span class='emoji'>😊</span>
+                    <span>{{ prediction }}</span>
+                </span>
+
+            {% else %}
+
+                <span class='result-badge result-neutral'>
+                    <span class='emoji'>😐</span>
+                    <span>{{ prediction }}</span>
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Info Grid -->
+    <div class='row g-3 mb-4'>
+
+        <div class='col-md-6'>
+            <div class='feature-chip h-100'>
+                <i class='bi bi-image text-primary'></i>
+                <span>Image processed successfully</span>
+            </div>
+        </div>
+
+        <div class='col-md-6'>
+            <div class='feature-chip h-100'>
+                <i class='bi bi-database text-primary'></i>
+                <span>Result stored in PostgreSQL</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Pipeline -->
+    <div class='pipeline-card mb-4'>
+
+        <h5 class='mb-3 fw-bold text-center'>Prediction Pipeline</h5>
+
+        <div class='pipeline-steps'>
+
+            <div class='pipeline-step'>
+                <i class='bi bi-upload'></i>
+                <span>Upload</span>
+            </div>
+
+            <div class='pipeline-arrow'>
+                <i class='bi bi-arrow-right'></i>
+            </div>
+
+            <div class='pipeline-step'>
+                <i class='bi bi-image'></i>
+                <span>Preprocess</span>
+            </div>
+
+            <div class='pipeline-arrow'>
+                <i class='bi bi-arrow-right'></i>
+            </div>
+
+            <div class='pipeline-step'>
+                <i class='bi bi-bar-chart'></i>
+                <span>HOG</span>
+            </div>
+
+            <div class='pipeline-arrow'>
+                <i class='bi bi-arrow-right'></i>
+            </div>
+
+            <div class='pipeline-step active'>
+                <i class='bi bi-cpu'></i>
+                <span>Predict</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Actions -->
+    <div class='d-flex flex-wrap justify-content-center gap-3'>
+
+        <a href='/classify' class='btn btn-success btn-lg px-5 py-3 rounded-pill shadow-sm'>
+            <i class='bi bi-arrow-repeat me-2'></i>
+            Classify Another Image
+        </a>
+
+        <a href='/history' class='btn btn-outline-secondary btn-lg px-5 py-3 rounded-pill'>
+            <i class='bi bi-clock-history me-2'></i>
+            View History
+        </a>
+
+        <a href='/' class='btn btn-outline-primary btn-lg px-5 py-3 rounded-pill'>
+            <i class='bi bi-house-door me-2'></i>
+            Home
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

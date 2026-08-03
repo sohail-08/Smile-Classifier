@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class='hero-section text-center text-white mb-5'>
+    <div class='hero-overlay'></div>
+
+    <div class='hero-content'>
+        <div class='hero-icon'>🔍</div>
+
+        <h1 class='display-5 fw-bold mb-3'>Classify Face Image</h1>
+
+        <p class='lead mb-4'>
+            Upload a face image and let the AI determine whether the person is
+            <strong>smiling</strong> or <strong>not smiling</strong>.
+        </p>
+
+        <div class='hero-badges'>
+            <span class='badge bg-light text-dark px-3 py-2'>HOG Features</span>
+            <span class='badge bg-light text-dark px-3 py-2'>Linear SVM</span>
+            <span class='badge bg-light text-dark px-3 py-2'>Real-time Prediction</span>
+        </div>
+    </div>
+</section>
+
+<!-- Error -->
+{% if error %}
+<div class='alert alert-danger border-0 shadow-sm rounded-4 d-flex align-items-center gap-3 mb-4'>
+    <i class='bi bi-exclamation-triangle-fill fs-3'></i>
+
+    <div>
+        <h6 class='mb-1'>Classification error</h6>
+        <p class='mb-0'>{{ error }}</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Upload Card -->
+<div class='modern-card mb-5'>
+    <div class='section-header'>
+        <div class='card-icon bg-primary'>
+            <i class='bi bi-cloud-arrow-up'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-0'>Upload Image</h3>
+            <small class='text-muted'>Choose a clear frontal face image for best results</small>
+        </div>
+    </div>
+
+    <form action='/classify' method='post' enctype='multipart/form-data'>
+
+        <!-- Upload Area -->
+        <div class='upload-dropzone mb-4'>
+            <div class='upload-dropzone-inner'>
+                <div class='upload-dropzone-icon'>
+                    <i class='bi bi-image'></i>
+                </div>
+
+                <h4 class='mb-2'>Drag & Drop or Browse</h4>
+
+                <p class='text-muted mb-3'>
+                    Select a face image from your device. Supported formats: JPG, PNG, JPEG.
+                </p>
+
+                <input
+                    class='form-control form-control-lg'
+                    type='file'
+                    name='image'
+                    accept='image/*'
+                    required
+                >
+
+                <div class='d-flex flex-wrap justify-content-center gap-2 mt-3'>
+                    <span class='badge bg-primary-subtle text-primary px-3 py-2'>Max 2 MB</span>
+                    <span class='badge bg-primary-subtle text-primary px-3 py-2'>Frontal face</span>
+                    <span class='badge bg-primary-subtle text-primary px-3 py-2'>Good lighting</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips -->
+        <div class='row g-3 mb-4'>
+
+            <div class='col-md-4'>
+                <div class='feature-chip'>
+                    <i class='bi bi-sun text-warning'></i>
+                    <span>Use good lighting</span>
+                </div>
+            </div>
+
+            <div class='col-md-4'>
+                <div class='feature-chip'>
+                    <i class='bi bi-person-bounding-box text-primary'></i>
+                    <span>Keep the face centered</span>
+                </div>
+            </div>
+
+            <div class='col-md-4'>
+                <div class='feature-chip'>
+                    <i class='bi bi-eye text-success'></i>
+                    <span>Avoid blurry images</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Action -->
+        <div class='d-flex flex-wrap align-items-center gap-3'>
+            <button class='btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm' type='submit'>
+                <i class='bi bi-search me-2'></i>
+                Classify Image
+            </button>
+
+            <span class='text-muted'>
+                The prediction will be saved in the database with the upload time.
+            </span>
+        </div>
+
+    </form>
+</div>
+
+<!-- How It Works -->
+<div class='modern-card'>
+    <div class='section-header'>
+        <div class='card-icon bg-success'>
+            <i class='bi bi-diagram-3'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-0'>How Classification Works</h3>
+            <small class='text-muted'>Behind-the-scenes prediction pipeline</small>
+        </div>
+    </div>
+
+    <div class='process-grid'>
+
+        <div class='process-item'>
+            <i class='bi bi-upload'></i>
+            <h6>Upload</h6>
+            <p>Your image is uploaded securely to the server.</p>
+        </div>
+
+        <div class='process-item'>
+            <i class='bi bi-image'></i>
+            <h6>Preprocess</h6>
+            <p>Image is resized and converted to grayscale.</p>
+        </div>
+
+        <div class='process-item'>
+            <i class='bi bi-bar-chart'></i>
+            <h6>Extract HOG</h6>
+            <p>Histogram of Oriented Gradients features are extracted.</p>
+        </div>
+
+        <div class='process-item'>
+            <i class='bi bi-cpu'></i>
+            <h6>Predict</h6>
+            <p>The trained Linear SVM predicts Smile or Non Smile.</p>
+        </div>
+
+        <div class='process-item'>
+            <i class='bi bi-check-circle'></i>
+            <h6>Display Result</h6>
+            <p>The prediction is shown instantly on the result page.</p>
+        </div>
+
+        <div class='process-item'>
+            <i class='bi bi-database'></i>
+            <h6>Save History</h6>
+            <p>Image path, result, and timestamp are stored in PostgreSQL.</p>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

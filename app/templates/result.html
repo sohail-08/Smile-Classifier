@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Success Hero -->
+<section class='hero-section text-center text-white mb-5'>
+    <div class='hero-overlay'></div>
+
+    <div class='hero-content'>
+        <div class='hero-icon'>🎉</div>
+
+        <h1 class='display-5 fw-bold mb-3'>Training Completed Successfully</h1>
+
+        <p class='lead mb-4'>
+            Your <strong>HOG + Linear SVM</strong> model has been trained and saved successfully.
+        </p>
+
+        <div class='hero-badges'>
+            <span class='badge bg-light text-dark px-3 py-2'>Model saved</span>
+            <span class='badge bg-light text-dark px-3 py-2'>Ready for classification</span>
+            <span class='badge bg-light text-dark px-3 py-2'>Database updated</span>
+        </div>
+    </div>
+</section>
+
+<!-- Success Message -->
+<div class='modern-card mb-4 border border-success-subtle'>
+    <div class='d-flex align-items-start gap-3'>
+        <div class='card-icon bg-success'>
+            <i class='bi bi-check-circle-fill'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-2 text-success'>Model trained successfully</h3>
+            <p class='mb-0'>{{ message }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Accuracy Highlight -->
+<div class='modern-card mb-5 text-center'>
+    <div class='stats-label mb-2'>Model Accuracy</div>
+
+    <div class='accuracy-circle mx-auto mb-3'>
+        <div class='accuracy-value'>
+            {{ '%.2f'|format(result.accuracy * 100) }}%
+        </div>
+    </div>
+
+    <p class='text-muted mb-0'>
+        The trained model achieved this accuracy on the testing dataset.
+    </p>
+</div>
+
+<!-- Quick Stats -->
+<div class='row g-4 mb-5'>
+
+    <div class='col-md-3'>
+        <div class='stats-card text-center h-100'>
+            <div class='stats-icon text-primary mb-2'>
+                <i class='bi bi-images'></i>
+            </div>
+
+            <div class='stats-label'>Total Images</div>
+            <div class='stats-value'>{{ result.total_images }}</div>
+        </div>
+    </div>
+
+    <div class='col-md-3'>
+        <div class='stats-card text-center h-100'>
+            <div class='stats-icon text-success mb-2'>
+                <i class='bi bi-emoji-smile'></i>
+            </div>
+
+            <div class='stats-label'>Smile Images</div>
+            <div class='stats-value text-success'>{{ result.smile_images }}</div>
+        </div>
+    </div>
+
+    <div class='col-md-3'>
+        <div class='stats-card text-center h-100'>
+            <div class='stats-icon text-danger mb-2'>
+                <i class='bi bi-emoji-neutral'></i>
+            </div>
+
+            <div class='stats-label'>Non-Smile Images</div>
+            <div class='stats-value text-danger'>{{ result.non_smile_images }}</div>
+        </div>
+    </div>
+
+    <div class='col-md-3'>
+        <div class='stats-card text-center h-100'>
+            <div class='stats-icon text-warning mb-2'>
+                <i class='bi bi-lightning-charge'></i>
+            </div>
+
+            <div class='stats-label'>Accuracy</div>
+            <div class='stats-value text-warning'>
+                {{ '%.1f'|format(result.accuracy * 100) }}%
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Detailed Results -->
+<div class='modern-card mb-5'>
+    <div class='section-header'>
+        <div class='card-icon bg-primary'>
+            <i class='bi bi-bar-chart'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-0'>Detailed Training Results</h3>
+            <small class='text-muted'>Dataset split and evaluation summary</small>
+        </div>
+    </div>
+
+    <div class='table-responsive'>
+        <table class='table modern-table align-middle mb-0'>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th style='width: 180px;'>Value</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><i class='bi bi-images me-2 text-primary'></i>Total Images</td>
+                    <td><span class='tech-badge'>{{ result.total_images }}</span></td>
+                </tr>
+
+                <tr>
+                    <td><i class='bi bi-emoji-smile me-2 text-success'></i>Smile Images</td>
+                    <td><span class='tech-badge'>{{ result.smile_images }}</span></td>
+                </tr>
+
+                <tr>
+                    <td><i class='bi bi-emoji-neutral me-2 text-danger'></i>Non-Smile Images</td>
+                    <td><span class='tech-badge'>{{ result.non_smile_images }}</span></td>
+                </tr>
+
+                <tr>
+                    <td><i class='bi bi-collection me-2 text-primary'></i>Training Images</td>
+                    <td><span class='tech-badge'>{{ result.train_images }}</span></td>
+                </tr>
+
+                <tr>
+                    <td><i class='bi bi-check2-square me-2 text-primary'></i>Testing Images</td>
+                    <td><span class='tech-badge'>{{ result.test_images }}</span></td>
+                </tr>
+
+                <tr>
+                    <td><i class='bi bi-graph-up-arrow me-2 text-success'></i>Accuracy</td>
+                    <td>
+                        <span class='tech-badge bg-success text-white'>
+                            {{ '%.2f'|format(result.accuracy * 100) }}%
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Next Steps -->
+<div class='modern-card mb-5'>
+    <div class='section-header'>
+        <div class='card-icon bg-success'>
+            <i class='bi bi-arrow-right-circle'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-0'>Next Steps</h3>
+            <small class='text-muted'>What you can do now</small>
+        </div>
+    </div>
+
+    <div class='row g-3'>
+
+        <div class='col-md-4'>
+            <div class='feature-chip h-100'>
+                <i class='bi bi-search text-primary'></i>
+                <span>Classify new images</span>
+            </div>
+        </div>
+
+        <div class='col-md-4'>
+            <div class='feature-chip h-100'>
+                <i class='bi bi-clock-history text-primary'></i>
+                <span>Review prediction history</span>
+            </div>
+        </div>
+
+        <div class='col-md-4'>
+            <div class='feature-chip h-100'>
+                <i class='bi bi-arrow-repeat text-primary'></i>
+                <span>Retrain with more data</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Actions -->
+<div class='d-flex flex-wrap justify-content-center gap-3'>
+    <a href='/train' class='btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm'>
+        <i class='bi bi-arrow-repeat me-2'></i>
+        Train Again
+    </a>
+
+    <a href='/classify' class='btn btn-success btn-lg px-5 py-3 rounded-pill shadow-sm'>
+        <i class='bi bi-search me-2'></i>
+        Classify an Image
+    </a>
+
+    <a href='/history' class='btn btn-outline-secondary btn-lg px-5 py-3 rounded-pill'>
+        <i class='bi bi-clock-history me-2'></i>
+        View History
+    </a>
+</div>
+
+{% endblock %}

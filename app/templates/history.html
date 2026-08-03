@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class='hero-section text-center text-white mb-5'>
+    <div class='hero-overlay'></div>
+
+    <div class='hero-content'>
+        <div class='hero-icon'>📜</div>
+
+        <h1 class='display-5 fw-bold mb-3'>Classification History</h1>
+
+        <p class='lead mb-4'>
+            Review all previously classified images, prediction results, and timestamps.
+        </p>
+
+        <div class='hero-badges'>
+            <span class='badge bg-light text-dark px-3 py-2'>Stored in PostgreSQL</span>
+            <span class='badge bg-light text-dark px-3 py-2'>Image previews</span>
+            <span class='badge bg-light text-dark px-3 py-2'>Time tracking</span>
+        </div>
+    </div>
+</section>
+
+{% if history %}
+
+<!-- Summary -->
+<div class='row g-3 mb-4'>
+
+    <div class='col-md-4'>
+        <div class='stats-card'>
+            <div class='stats-label'>Total Records</div>
+            <div class='stats-value'>{{ history|length }}</div>
+        </div>
+    </div>
+
+    <div class='col-md-4'>
+        <div class='stats-card'>
+            <div class='stats-label'>Smile Predictions</div>
+            <div class='stats-value text-success'>
+                {{ history | selectattr('predicted_class', 'equalto', 'Smile') | list | length }}
+            </div>
+        </div>
+    </div>
+
+    <div class='col-md-4'>
+        <div class='stats-card'>
+            <div class='stats-label'>Non Smile Predictions</div>
+            <div class='stats-value text-danger'>
+                {{ history | rejectattr('predicted_class', 'equalto', 'Smile') | list | length }}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- History Table -->
+<div class='modern-card'>
+    <div class='section-header'>
+        <div class='card-icon bg-primary'>
+            <i class='bi bi-clock-history'></i>
+        </div>
+
+        <div>
+            <h3 class='mb-0'>Prediction Records</h3>
+            <small class='text-muted'>Most recent classifications are shown below</small>
+        </div>
+    </div>
+
+    <div class='table-responsive'>
+        <table class='table history-table align-middle mb-0'>
+
+            <thead>
+                <tr>
+                    <th style='width: 90px;'>ID</th>
+                    <th style='min-width: 220px;'>Image</th>
+                    <th style='width: 180px;'>Prediction</th>
+                    <th style='min-width: 220px;'>Date & Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for item in history %}
+
+                <tr>
+
+                    <td>
+                        <span class='record-id'>#{{ item.id }}</span>
+                    </td>
+
+                    <td>
+                        <a href='/{{ item.image_path }}' target='_blank' class='image-link'>
+
+                            <div class='history-image-card'>
+                                <img
+                                    src='/{{ item.image_path }}'
+                                    alt='Classified image {{ item.id }}'
+                                    class='history-image'
+                                >
+
+                                <div class='image-overlay'>
+                                    <i class='bi bi-arrows-fullscreen'></i>
+                                    <span>Open</span>
+                                </div>
+                            </div>
+
+                        </a>
+                    </td>
+
+                    <td>
+
+                        {% if item.predicted_class == 'Smile' %}
+
+                            <span class='result-badge result-smile'>
+                                <span class='emoji'>😊</span>
+                                <span>Smile</span>
+                            </span>
+
+                        {% else %}
+
+                            <span class='result-badge result-neutral'>
+                                <span class='emoji'>😐</span>
+                                <span>Non Smile</span>
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        <div class='time-block'>
+                            <i class='bi bi-calendar-event text-primary me-2'></i>
+                            <span>{{ item.created_at.strftime('%d-%m-%Y %I:%M %p') }}</span>
+                        </div>
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% else %}
+
+<!-- Empty State -->
+<div class='modern-card text-center py-5'>
+    <div class='empty-state-icon mb-3'>📭</div>
+
+    <h3 class='mb-3'>No Classification History</h3>
+
+    <p class='text-muted mb-4'>
+        No images have been classified yet. Upload a face image on the
+        <strong>Classify</strong> page to generate prediction records.
+    </p>
+
+    <a href='/classify' class='btn btn-primary btn-lg rounded-pill px-5'>
+        <i class='bi bi-search me-2'></i>
+        Classify an Image
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}
